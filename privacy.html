@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Informations sur les données et l’accès OAuth Google Drive utilisés par MPUPIT-Backup.">
+<title>Politique de confidentialité — MPUPIT-Backup</title>
+<style>
+:root{color-scheme:light;--ink:#20312f;--muted:#52645f;--line:#d8e2dd;--accent:#225d4c}
+*{box-sizing:border-box}body{margin:0;background:#f5f7f4;color:var(--ink);font:17px/1.7 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.wrap{max-width:860px;margin:auto;padding:0 24px}header{border-bottom:1px solid var(--line);background:#fff}nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:22px 0}.brand{font-weight:750;text-decoration:none;color:var(--ink)}nav div{display:flex;flex-wrap:wrap;gap:20px}a{color:var(--accent);text-underline-offset:4px}a:hover{text-decoration-thickness:2px}a:focus-visible{outline:3px solid var(--accent);outline-offset:5px}.skip{position:absolute;top:-100px;left:16px;padding:8px;background:white}.skip:focus{top:8px}main{padding:56px 0}h1{font-size:clamp(2rem,6vw,3rem);line-height:1.15;letter-spacing:-.035em;margin:12px 0 24px}h2{font-size:1.25rem;line-height:1.4;margin:30px 0 10px}p{margin:0 0 18px}.eyebrow{font-size:.8rem;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:700}.lead{font-size:1.16rem;color:var(--muted)}section{margin-top:28px}.notice{padding:20px 24px;border:1px solid #d5c9a9;border-left:4px solid #887443;border-radius:6px;background:#fffaf0;margin:30px 0}.notice h2{margin:0 0 10px}.notice p:last-child{margin:0}ul,ol{padding-left:24px}li{margin:8px 0}footer{padding:24px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}footer p{margin:0}.button{display:inline-block;padding:12px 20px;border:1px solid var(--accent);border-radius:6px;text-decoration:none;font-weight:650;background:white}@media(max-width:520px){.wrap{padding:0 18px}main{padding:34px 0}nav{align-items:flex-start}nav div{gap:14px}.notice{padding:18px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header><div class="wrap"><nav aria-label="Navigation principale">
+<a class="brand" href="index.html">MPUPIT-Backup</a>
+<div><a href="index.html">Accueil</a><a href="privacy.html" aria-current="page">Confidentialité</a></div>
+</nav></div></header>
+<div class="wrap"><main id="contenu">
+<p class="eyebrow">Information des utilisateurs</p>
+<h1>Politique de confidentialité</h1>
+<p class="lead">Cette page décrit l’usage interne de MPUPIT-Backup et de son autorisation OAuth Google Drive.</p>
+<section><h2>1. Responsable et périmètre d’utilisation</h2>
+<p>Le responsable de l’application est <strong>SASU MpupIT</strong>. Pour toute question de confidentialité ou demande d’accès ou de suppression des données, écrivez à <a href="mailto:t.leger94@gmail.com">t.leger94@gmail.com</a>. Les demandes seront examinées selon les obligations applicables.</p>
+<p>MPUPIT-Backup est un outil interne, non destiné à des utilisateurs publics. Ces pages publiques présentent son fonctionnement et ses modalités de confidentialité ; elles ne donnent pas accès au service de sauvegarde.</p></section>
+<section><h2>2. Finalité de l’application</h2>
+<p>MPUPIT-Backup est une application OAuth Google utilisée dans un cadre interne. PocketBase crée quotidiennement des sauvegardes natives. rclone copie chaque jour les archives vers un dossier Google Drive dédié, en utilisant l’autorisation OAuth accordée par le titulaire du compte.</p>
+<p>Les calculs et traitements métier de PocketBase ne sont pas réalisés par ces pages web.</p></section>
+<section><h2>3. Données concernées</h2>
+<p>Les fichiers transférés sont des archives de sauvegarde PocketBase. Selon le contenu de l’instance sauvegardée, ces archives peuvent contenir des données de chantier, des informations personnelles et des paramètres confidentiels. Leur contenu dépend des données et paramètres présents dans l’instance sauvegardée.</p>
+<p>L’autorisation OAuth et les jetons associés permettent à rclone d’effectuer les accès autorisés à Google Drive.</p>
+<p>Les jetons OAuth sont stockés sur le serveur dans un fichier de configuration rclone dont l’accès est restreint au compte technique.</p></section>
+<section><h2>4. Autorisations Google Drive</h2>
+<p>Le titulaire du compte accorde les autorisations sur l’écran de consentement Google. L’accès est utilisé pour les opérations de sauvegarde décrites ci-dessus.</p>
+<p>La portée demandée est <code>https://www.googleapis.com/auth/drive</code> (<code>drive</code>). Elle autorise techniquement l’accès à l’ensemble du Google Drive, notamment la lecture, la modification et la suppression de fichiers ; elle n’est pas limitée au dossier de sauvegarde.</p>
+<p>Les commandes de transfert utilisent un dossier Google Drive dédié et ne déclenchent aucune suppression distante. Ce périmètre d’usage ne réduit pas les droits techniques accordés par la portée OAuth.</p></section>
+<section><h2>5. Destination et usages des données</h2>
+<p>Les sauvegardes sont transférées par rclone vers Google Drive. Google intervient donc dans le stockage de ces fichiers et la gestion de l’autorisation OAuth. Aucun partage commercial des données n’est prévu dans le cadre de MPUPIT-Backup.</p>
+<p>Le dossier Google Drive dédié est la destination des copies quotidiennes. L’accès aux fichiers reste soumis aux autorisations du compte et aux paramètres de partage Google Drive.</p></section>
+<section><h2>6. Conservation, protection et suppression</h2>
+<p><strong>Sur le serveur :</strong> les 14 dernières sauvegardes automatiques PocketBase sont conservées localement. La rotation locale ne constitue pas une règle de suppression des copies Google Drive.</p>
+<p><strong>Sur Google Drive :</strong> aucune durée de conservation automatique des copies n’est actuellement définie. Les commandes de transfert ne suppriment pas les archives distantes ; la limite locale de 14 sauvegardes ne s’applique donc pas à ces copies.</p>
+<p>L’accès au fichier de configuration rclone contenant les jetons est restreint au compte technique du serveur. Cette politique n’affirme aucune mesure de chiffrement ni garantie de sécurité supplémentaire.</p></section>
+<section><h2>7. Retirer l’accès Google</h2>
+<p>Le titulaire peut révoquer l’autorisation depuis la <a href="https://myaccount.google.com/connections">page des connexions tierces de son compte Google</a>, en sélectionnant MPUPIT-Backup et en retirant son accès. Une nouvelle autorisation sera nécessaire pour reprendre les accès qui en dépendent.</p>
+<p>La révocation retire l’autorisation d’accès ; elle ne supprime pas les archives déjà transférées sur Google Drive. La suppression de ces copies constitue une opération distincte de la révocation et des commandes de transfert décrites ici.</p></section>
+<section><h2>8. Ces pages web</h2>
+<p>Les fichiers de ce mini-site sont statiques : aucun JavaScript, formulaire, cookie, outil de mesure d’audience ou ressource distante n’y est intégré. Ils ne demandent ni identifiants Google ni données de chantier.</p>
+<p>L’hébergement public prévu est GitHub Pages. Les traitements techniques propres à cet hébergement relèvent des informations de confidentialité de GitHub ; l’absence de collecte intégrée à ces fichiers HTML ne constitue pas une garantie d’absence de journaux chez l’hébergeur.</p>
+<p>Les liens vers Google n’établissent une navigation que lorsque vous les suivez.</p></section>
+<section><h2>9. Mise à jour</h2>
+<p>Cette politique décrit le fonctionnement indiqué ci-dessus. Elle devra être actualisée si les accès OAuth, les destinations, la conservation ou les modalités de traitement changent.</p>
+<p><a href="index.html">Revenir à la présentation de MPUPIT-Backup</a></p></section>
+</main>
+<footer><p>MPUPIT-Backup · Outil interne · <a href="index.html">Retour à l’accueil</a></p></footer></div>
+</body>
+</html>
